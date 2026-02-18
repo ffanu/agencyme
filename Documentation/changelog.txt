@@ -1,7 +1,7 @@
 AgencyCRM - Changelog
 Author: Harmonika Tech
 
-Version 1.0.0 (2026-02-18)
+Version 1.0.0 (2026-02-19)
 - Initial release
 - Admin panel (custom)
 - Client portal
@@ -14,4 +14,4 @@ Version 1.0.0 (2026-02-18)
 - Kanban board for tasks
 - Portal multi-user permissions
 - Demo mode + one-click demo login (optional)
-
+- MySQL schema import file (database/mysql/schema.sql)

@@ -42,7 +42,7 @@ Author: **Harmonika Tech**
 - PHP 8.2+
 - Composer
 - Node.js + npm
-- A database (SQLite works out of the box, MySQL is also fine)
+- A database (MySQL 8.0+ recommended; SQLite is supported for local development)
 
 ## Install (Local)
 
@@ -50,13 +50,25 @@ Author: **Harmonika Tech**
 composer install
 cp .env.example .env
 php artisan key:generate
+# Configure MySQL in .env (recommended), then:
 php artisan migrate --seed
+
+# Or for a quick local run with SQLite:
+# - set DB_CONNECTION=sqlite
+# - remove DB_DATABASE or set DB_DATABASE=database/database.sqlite
+# - then run: php artisan migrate --seed
 npm install
 npm run build
 php artisan serve --host='[::]' --port=3000
 ```
 
 Open: `http://localhost:3000`
+
+## MySQL Schema File
+
+If you prefer importing a schema (for example via phpMyAdmin), use:
+
+- `database/mysql/schema.sql`
 
 ## Demo Accounts
 

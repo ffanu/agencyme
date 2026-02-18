@@ -45,7 +45,7 @@ do
   printf "*\n!.gitignore\n" > "${WORK_DIR}/AgencyCRM/Installable/${d}/.gitignore"
 done
 
-# Provide a blank SQLite file for convenience (matches .env.example default).
+# Provide a blank SQLite file for local development convenience (optional).
 mkdir -p "${WORK_DIR}/AgencyCRM/Installable/database"
 touch "${WORK_DIR}/AgencyCRM/Installable/database/database.sqlite"
 
@@ -54,7 +54,7 @@ AgencyCRM (Laravel) - Installable Package
 
 Quick install:
 1) Copy .env.example to .env
-2) Set database credentials (SQLite works by default)
+2) Set database credentials (MySQL recommended). Optional MySQL import: database/mysql/schema.sql
 3) Run: php artisan key:generate
 4) Run: php artisan migrate --seed --force
 

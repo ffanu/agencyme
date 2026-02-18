@@ -18,7 +18,7 @@
                 <div class="meta">
                     <div><span class="k">Author:</span> Harmonika Tech</div>
                     <div><span class="k">Version:</span> 1.0.0</div>
-                    <div><span class="k">Last updated:</span> 2026-02-18</div>
+                    <div><span class="k">Last updated:</span> 2026-02-19</div>
                 </div>
             </div>
         </header>
@@ -67,7 +67,7 @@
                     <ul>
                         <li>PHP 8.2+</li>
                         <li>Composer</li>
-                        <li>Database: SQLite (default) or MySQL</li>
+                        <li>Database: MySQL 8.0+ (recommended). SQLite is supported for local development.</li>
                         <li>Common PHP extensions: OpenSSL, PDO, Mbstring, Tokenizer, XML, Ctype, JSON, Fileinfo</li>
                     </ul>
                 </section>
@@ -91,8 +91,15 @@
                     <p>If the package ships without vendor dependencies, run:</p>
                     <pre><code>composer install --no-dev --optimize-autoloader</code></pre>
 
-                    <h2>6. Run Migrations</h2>
-                    <pre><code>php artisan migrate --force</code></pre>
+                    <h2>6. Setup Database</h2>
+                    <p>
+                        Option A (recommended): run migrations + seed demo data (includes initial admin/staff/client accounts):
+                    </p>
+                    <pre><code>php artisan migrate --seed --force</code></pre>
+                    <p>
+                        Option B (MySQL import): import <code>database/mysql/schema.sql</code> in phpMyAdmin, then run:
+                    </p>
+                    <pre><code>php artisan db:seed --force</code></pre>
 
                     <h2>7. Build Assets (Optional)</h2>
                     <p>Compiled assets are already included. Only run this if you want to customize UI assets:</p>
@@ -104,13 +111,17 @@ npm run build</code></pre>
                     <h1>Configuration</h1>
 
                     <h2>Database</h2>
-                    <p>SQLite is the default. If using MySQL, set these variables in <code>.env</code>:</p>
+                    <p>MySQL is recommended (and is the default in <code>.env.example</code>). Set these variables in <code>.env</code>:</p>
                     <pre><code>DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=your_db
 DB_USERNAME=your_user
 DB_PASSWORD=your_password</code></pre>
+                    <p>
+                        For shared hosting, you can import the provided MySQL schema file:
+                        <code>database/mysql/schema.sql</code>.
+                    </p>
 
                     <h2>Mail</h2>
                     <p>Configure SMTP (recommended) to send notification emails:</p>
