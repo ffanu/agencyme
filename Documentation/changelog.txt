@@ -1,0 +1,17 @@
+AgencyCRM - Changelog
+Author: Harmonika Tech
+
+Version 1.0.0 (2026-02-18)
+- Initial release
+- Admin panel (custom)
+- Client portal
+- Invoices + payments + PDF export
+- Proposals + accept/decline + PDF export + convert to invoice
+- Recurring invoices
+- Time entries + expenses
+- Deliverables (versioning + preview for image/pdf)
+- Tickets (attachments + SLA indicator)
+- Kanban board for tasks
+- Portal multi-user permissions
+- Demo mode + one-click demo login (optional)
+

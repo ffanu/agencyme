@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>AgencyCRM Documentation</title>
+
+        <link rel="stylesheet" href="assets/style.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="container">
+                <div class="brand">
+                    <div class="brand__title">AgencyCRM</div>
+                    <div class="brand__subtitle">Laravel Agency CRM + Client Portal</div>
+                </div>
+                <div class="meta">
+                    <div><span class="k">Author:</span> Harmonika Tech</div>
+                    <div><span class="k">Version:</span> 1.0.0</div>
+                    <div><span class="k">Last updated:</span> 2026-02-18</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container layout">
+            <aside class="sidebar">
+                <div class="sidebar__title">Contents</div>
+                <nav class="toc">
+                    <a href="#overview">Overview</a>
+                    <a href="#requirements">Server Requirements</a>
+                    <a href="#install">Installation</a>
+                    <a href="#config">Configuration</a>
+                    <a href="#demo">Demo Accounts</a>
+                    <a href="#updates">Updating</a>
+                    <a href="#troubleshooting">Troubleshooting</a>
+                    <a href="#credits">Credits</a>
+                    <a href="#support">Support</a>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <section id="overview">
+                    <h1>Overview</h1>
+                    <p>
+                        AgencyCRM is a single-tenant <strong>Agency CRM + Client Portal</strong> built with Laravel.
+                        It includes a custom-built Admin Panel and a Client Portal, designed for agency workflows.
+                    </p>
+
+                    <h2>Key Features</h2>
+                    <ul>
+                        <li>Clients, projects, tasks</li>
+                        <li>Kanban task board</li>
+                        <li>Invoices: line items, payments, PDF export (USD)</li>
+                        <li>Proposals: accept/decline, PDF export, convert proposal to invoice</li>
+                        <li>Recurring invoices (templates)</li>
+                        <li>Time entries + expenses</li>
+                        <li>Deliverables: private uploads, versioning, image/PDF preview, client approval/rejection</li>
+                        <li>Tickets: messages + attachments + SLA indicator</li>
+                        <li>Multiple portal users per client + per-module permissions</li>
+                        <li>Email notifications (proposal sent, invoice sent, ticket replies)</li>
+                    </ul>
+                </section>
+
+                <section id="requirements">
+                    <h1>Server Requirements</h1>
+                    <ul>
+                        <li>PHP 8.2+</li>
+                        <li>Composer</li>
+                        <li>Database: SQLite (default) or MySQL</li>
+                        <li>Common PHP extensions: OpenSSL, PDO, Mbstring, Tokenizer, XML, Ctype, JSON, Fileinfo</li>
+                    </ul>
+                </section>
+
+                <section id="install">
+                    <h1>Installation</h1>
+
+                    <h2>1. Upload Files</h2>
+                    <p>Upload the contents of the <code>Installable/</code> folder to your server.</p>
+
+                    <h2>2. Set Web Root</h2>
+                    <p>Your web server document root must point to the <code>public/</code> directory.</p>
+
+                    <h2>3. Create Environment File</h2>
+                    <p>Copy <code>.env.example</code> to <code>.env</code>, then set values.</p>
+
+                    <h2>4. Generate App Key</h2>
+                    <pre><code>php artisan key:generate</code></pre>
+
+                    <h2>5. Install Dependencies</h2>
+                    <p>If the package ships without vendor dependencies, run:</p>
+                    <pre><code>composer install --no-dev --optimize-autoloader</code></pre>
+
+                    <h2>6. Run Migrations</h2>
+                    <pre><code>php artisan migrate --force</code></pre>
+
+                    <h2>7. Build Assets (Optional)</h2>
+                    <p>Compiled assets are already included. Only run this if you want to customize UI assets:</p>
+                    <pre><code>npm install
+npm run build</code></pre>
+                </section>
+
+                <section id="config">
+                    <h1>Configuration</h1>
+
+                    <h2>Database</h2>
+                    <p>SQLite is the default. If using MySQL, set these variables in <code>.env</code>:</p>
+                    <pre><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=your_db
+DB_USERNAME=your_user
+DB_PASSWORD=your_password</code></pre>
+
+                    <h2>Mail</h2>
+                    <p>Configure SMTP (recommended) to send notification emails:</p>
+                    <pre><code>MAIL_MAILER=smtp
+MAIL_HOST=your-smtp-host
+MAIL_PORT=587
+MAIL_USERNAME=your-username
+MAIL_PASSWORD=your-password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=hello@yourdomain.com
+MAIL_FROM_NAME="AgencyCRM"</code></pre>
+
+                    <h2>Production Checklist</h2>
+                    <ul>
+                        <li>Set <code>APP_ENV=production</code></li>
+                        <li>Set <code>APP_DEBUG=false</code></li>
+                        <li>Set correct <code>APP_URL</code></li>
+                        <li>Ensure <code>storage/</code> and <code>bootstrap/cache/</code> are writable</li>
+                    </ul>
+                </section>
+
+                <section id="demo">
+                    <h1>Demo Accounts</h1>
+                    <p>Demo seed data creates these accounts (password: <code>password</code>):</p>
+                    <ul>
+                        <li>Admin: <code>admin@demo.test</code> (Admin Panel: <code>/admin</code>)</li>
+                        <li>Staff: <code>staff@demo.test</code> (Admin Panel: <code>/admin</code>)</li>
+                        <li>Client: <code>client@demo.test</code> (Client Portal: <code>/portal</code>)</li>
+                        <li>Client (Limited): <code>limited@demo.test</code> (restricted permissions)</li>
+                    </ul>
+
+                    <h2>Live Demo (Optional)</h2>
+                    <p>
+                        If you are running a public live preview, enable demo mode in <code>.env</code>:
+                    </p>
+                    <pre><code>DEMO_MODE=true</code></pre>
+                    <p>
+                        Recommended demo protections:
+                    </p>
+                    <pre><code>DEMO_BLOCK_DELETE=true
+DEMO_BLOCK_UPLOADS=true</code></pre>
+                    <p>
+                        You can also enable one-click demo login URLs:
+                    </p>
+                    <pre><code>/demo-login/admin
+/demo-login/staff
+/demo-login/client
+/demo-login/limited</code></pre>
+                    <p>
+                        To reset the demo database (for example via cron), run:
+                    </p>
+                    <pre><code>php artisan demo:reset --force</code></pre>
+                </section>
+
+                <section id="updates">
+                    <h1>Updating</h1>
+                    <ol>
+                        <li>Backup your database and files.</li>
+                        <li>Upload the new version (do not overwrite your <code>.env</code>).</li>
+                        <li>Run: <code>composer install --no-dev --optimize-autoloader</code></li>
+                        <li>Run: <code>php artisan migrate --force</code></li>
+                        <li>Run: <code>php artisan config:clear</code></li>
+                    </ol>
+                </section>
+
+                <section id="troubleshooting">
+                    <h1>Troubleshooting</h1>
+                    <h2>500 Error</h2>
+                    <ul>
+                        <li>Missing <code>APP_KEY</code>: run <code>php artisan key:generate</code></li>
+                        <li>Database not migrated: run <code>php artisan migrate</code></li>
+                        <li>Permissions: ensure <code>storage/</code> and <code>bootstrap/cache/</code> are writable</li>
+                    </ul>
+
+                    <h2>Cannot Login</h2>
+                    <ul>
+                        <li>Ensure you created at least one admin user (for demos: run the demo seeder).</li>
+                        <li>Reset password via the Forgot Password flow if enabled.</li>
+                    </ul>
+                </section>
+
+                <section id="credits">
+                    <h1>Credits</h1>
+                    <p>
+                        Third-party software used by this product is licensed by their respective authors.
+                        Refer to the included <code>composer.json</code> and <code>package.json</code> for the full dependency list.
+                    </p>
+                    <ul>
+                        <li>Laravel Framework</li>
+                        <li>Tailwind CSS</li>
+                        <li>Alpine.js</li>
+                    </ul>
+                </section>
+
+                <section id="support">
+                    <h1>Support</h1>
+                    <p>
+                        Support terms depend on how this item is sold on the marketplace. If support is enabled, the author
+                        should provide bug fixes and maintenance updates for the supported period.
+                    </p>
+                </section>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                <div>AgencyCRM Documentation</div>
+            </div>
+        </footer>
+    </body>
+</html>

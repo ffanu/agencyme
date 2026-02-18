@@ -1,0 +1,13 @@
+AgencyCRM - Credits
+
+Author: Harmonika Tech
+
+Framework and libraries:
+- Laravel Framework
+- Laravel Breeze
+- Tailwind CSS
+- Alpine.js
+- Icons: Lucide / Feather style SVG icons (MIT)
+
+Note:
+All third-party components are licensed by their respective authors. See composer.json and package.json in the installable package.
